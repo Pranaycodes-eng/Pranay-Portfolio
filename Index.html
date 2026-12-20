@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pranay Jawal — Software Developer | Python Full-Stack & Android</title>
+    <meta name="description"
+        content="Portfolio of Pranay Laxman Jawal, Final-Year B.Tech CSE Student, Python Full-Stack, Data Science & Analytics, and Android Developer." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#060913',
+                        surface: '#0d1424',
+                        card: '#11192c',
+                        accent: '#10b981',
+                        accentLight: '#34d399',
+                        cyanGlow: '#22d3ee',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        body {
+            background-color: #060913;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Ambient background mesh */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(600px circle at 15% 15%, rgba(16, 185, 129, 0.11), transparent 60%),
+                radial-gradient(500px circle at 85% 25%, rgba(34, 211, 238, 0.09), transparent 60%),
+                radial-gradient(700px circle at 50% 90%, rgba(16, 185, 129, 0.06), transparent 65%);
+        }
+
+        /* Subtle grid overlay */
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 40%, transparent 100%);
+        }
+
+        /* Glass cards */
+        .glass-card {
+            background: linear-gradient(180deg, rgba(17, 25, 44, 0.78) 0%, rgba(11, 17, 32, 0.85) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(52, 211, 153, 0.38);
+            box-shadow: 0 20px 40px -20px rgba(16, 185, 129, 0.22);
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #a7f3d0 50%, #22d3ee 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Filter button active state */
+        .filter-btn.active {
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border-color: rgba(52, 211, 153, 0.5);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #060913;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Toast notification */
+        #toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <div class="ambient-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Navigation -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-18 py-4 flex items-center justify-between">
+            <a href="#home" class="flex items-center gap-2.5 group">
+                <span
+                    class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-400 flex items-center justify-center text-obsidian font-extrabold text-sm tracking-tight shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                    PJ
+                </span>
+                <span class="font-bold text-white tracking-tight text-lg">
+                    Pranay<span class="text-emerald-400">.dev</span>
+                </span>
+            </a>
+
+            <!-- Desktop Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-emerald-400 transition-colors">About</a>
+                <a href="#projects" class="hover:text-emerald-400 transition-colors">Projects</a>
+                <a href="#experience" class="hover:text-emerald-400 transition-colors">Experience</a>
+                <a href="#skills" class="hover:text-emerald-400 transition-colors">Skills</a>
+                <a href="#achievements" class="hover:text-emerald-400 transition-colors">Achievements</a>
+                <a href="#contact"
+                    class="px-4 py-2 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-obsidian font-semibold transition-all">
+                    Let's Talk
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menuBtn" aria-label="Toggle Menu"
+                class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 transition">
+                <svg id="menuIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu"
+            class="hidden md:hidden bg-obsidian/95 backdrop-blur-xl border-b border-slate-800/80 px-6 py-5 space-y-3">
+            <a href="#about" class="mobile-link block py-2 text-slate-200 hover:text-emerald-400 font-medium">About</a>
+            <a href="#projects"
+                class="mobile-link block py-2 text-slate-200 hover:text-emerald-400 font-medium">Projects</a>
+            <a href="#experience"
+                class="mobile-link block py-2 text-slate-200 hover:text-emerald-400 font-medium">Experience</a>
+            <a href="#skills"
+                class="mobile-link block py-2 text-slate-200 hover:text-emerald-400 font-medium">Skills</a>
+            <a href="#achievements"
+                class="mobile-link block py-2 text-slate-200 hover:text-emerald-400 font-medium">Achievements</a>
+            <a href="#contact"
+                class="mobile-link block mt-2 text-center py-2.5 rounded-lg bg-emerald-500 text-obsidian font-semibold">Contact
+                Me</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 px-5 sm:px-8">
+            <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div
+                        class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs sm:text-sm font-medium">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                        </span>
+                        Open to 2027 Software & Python Full-Stack Roles
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-white">
+                        Hi, I’m <span class="gradient-text">Pranay Jawal</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl font-semibold text-slate-200">
+                        Software Developer <span class="text-emerald-400 mx-1.5">|</span> Python Full-Stack, Data &
+                        Android
+                    </p>
+
+                    <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Final-year B.Tech Computer Science & Engineering student building practical web, mobile, and
+                        AI-powered applications with <span class="text-slate-200 font-medium">Python, Flask, Kotlin, and
+                            Firebase</span>. Currently a Software & Data Intern at Knowletive Services and creator of an
+                        AI-Based Farmer Advisory System.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#projects"
+                            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-obsidian font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/25 hover:brightness-110 transition">
+                            Explore Projects
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </a>
+
+                        <a href="#contact"
+                            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800/70 border border-slate-700/80 text-white font-semibold text-sm sm:text-base hover:border-emerald-400/50 hover:bg-slate-800 transition">
+                            Get in Touch
+                        </a>
+
+                        <a href="https://github.com/Pranaycodes-eng" target="_blank" rel="noopener noreferrer"
+                            aria-label="GitHub" title="GitHub"
+                            class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/70 text-slate-300 hover:text-emerald-400 hover:border-emerald-400/50 transition">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                            </svg>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/pranay-jawal-65b22829" target="_blank"
+                            rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"
+                            class="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700/70 text-slate-300 hover:text-emerald-400 hover:border-emerald-400/50 transition">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Quick Proof Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">5+</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Web, AI & Android Apps</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-white">2</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Tech Internships</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400">2</p>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Hackathons (SIH & ISRO)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Developer Terminal Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-2xl overflow-hidden shadow-2xl shadow-black/50">
+                        <!-- Terminal Header -->
+                        <div
+                            class="flex items-center justify-between px-4 py-3 bg-slate-900/90 border-b border-slate-800/90">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">pranay_profile.py</span>
+                            <span
+                                class="font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Python
+                                3</span>
+                        </div>
+
+                        <!-- Code Content -->
+                        <div class="p-6 font-mono text-xs sm:text-sm leading-7 overflow-x-auto">
+                            <pre
+                                class="text-slate-300"><code><span class="text-purple-400">class</span> <span class="text-cyan-300">SoftwareDeveloper</span>:
+    <span class="text-slate-500"># Final-Year B.Tech CSE (2023–2027)</span>
+    name = <span class="text-emerald-300">"Pranay Laxman Jawal"</span>
+    location = <span class="text-emerald-300">"Satara, Maharashtra, IN"</span>
+
+       core_stack = [
+        <span class="text-amber-300">"Python"</span>, <span class="text-amber-300">"Flask"</span>, <span class="text-amber-300">"Kotlin"</span>,
+        <span class="text-amber-300">"Firebase"</span>, <span class="text-amber-300">"SQL"</span>, <span class="text-amber-300">"PHP"</span>,
+        <span class="text-amber-300">"Data Science"</span>, <span class="text-amber-300">"Excel & Power BI"</span>
+    ]
+
+
+    current_role = <span class="text-emerald-300">"Software & Data Intern"</span>
+    flagship = <span class="text-emerald-300">"AI Farmer Advisory System"</span>
+
+    <span class="text-purple-400">def</span> <span class="text-blue-400">build_impact</span>(self):
+        <span class="text-purple-400">return</span> <span class="text-emerald-300">"Clean, scalable apps"</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 px-5 sm:px-8 border-t border-slate-800/60">
+            <div class="max-w-6xl mx-auto reveal">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2">01 / Profile</p>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">About Me</h2>
+                    </div>
+                    <p class="text-slate-400 max-w-xl text-sm sm:text-base">
+                        Focused on building real-world software that bridges clean user interfaces with reliable backend
+                        systems and practical data insights.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div
+                        class="glass-card rounded-2xl p-6 sm:p-7 md:col-span-2 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                        <!-- Profile Photo (Keep Portfolio.jpeg in the same folder as index.html) -->
+                        <div class="shrink-0">
+                            <div
+                                class="p-1 rounded-full bg-gradient-to-tr from-emerald-400 via-teal-400 to-cyan-400 shadow-lg shadow-emerald-500/20">
+                                <img src="Profile.jpeg" alt="Pranay Laxman Jawal"
+                                    class="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover object-top bg-slate-900" />
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 text-center sm:text-left">
+                            <h3 class="text-xl font-bold text-white">Engineering Practical, User-Focused Software</h3>
+                            <p class="text-slate-300 leading-relaxed">
+                                I am pursuing my <span class="text-white font-medium">B.Tech in Computer Science &
+                                    Engineering</span> at Arvind Gavali College of Engineering (2023–2027). My work
+                                spans full-stack web development with <span class="text-emerald-300 font-medium">Python,
+                                    Flask, PHP, and SQL</span>, native Android apps built with <span
+                                    class="text-cyan-300 font-medium">Kotlin and Firebase</span>, and applied <span
+                                    class="text-emerald-300 font-medium">Data Science & Analytics</span> using Advanced
+                                Excel and Power BI.
+                            </p>
+                            <p class="text-slate-400 leading-relaxed">
+                                Through internships at <span class="text-slate-200 font-medium">Squirrels
+                                    Infotech</span> and <span class="text-slate-200 font-medium">Knowletive
+                                    Services</span>, as well as hackathons like Smart India Hackathon and ISRO
+                                Hackathon, I have developed a strong habit of turning complex requirements into
+                                responsive, maintainable applications.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 space-y-4">
+                        <h3 class="text-lg font-bold text-white">Core Strengths</h3>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                                <span><strong class="text-white">Rapid Adaptability:</strong> Quick to adopt new
+                                    frameworks, APIs, and engineering workflows.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+                                <span><strong class="text-white">Problem-Solving Mindset:</strong> Strong attention to
+                                    detail across architecture, data modeling, and UI responsiveness.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                                <span><strong class="text-white">Teamwork & Discipline:</strong> Honed through
+                                    hackathons, technical debates, and competitive cricket.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 px-5 sm:px-8 border-t border-slate-800/60">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2">02 / Selected Work
+                        </p>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Featured Projects</h2>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="flex flex-wrap gap-2" id="projectFilters">
+                        <button data-filter="all"
+                            class="filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-700/80 text-slate-300 hover:text-white transition">All</button>
+                        <button data-filter="ai"
+                            class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-700/80 text-slate-300 hover:text-white transition">AI
+                            & ML</button>
+                        <button data-filter="web"
+                            class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-700/80 text-slate-300 hover:text-white transition">Web</button>
+                        <button data-filter="android"
+                            class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-700/80 text-slate-300 hover:text-white transition">Android</button>
+                    </div>
+                </div>
+
+                <!-- Flagship Final-Year Project Card -->
+                <div class="project-card glass-card rounded-3xl p-7 sm:p-9 mb-8 border-emerald-500/25 relative overflow-hidden reveal"
+                    data-category="ai web">
+                    <div
+                        class="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 blur-3xl rounded-full pointer-events-none">
+                    </div>
+
+                    <div class="relative grid lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-7 space-y-4">
+                            <div
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-mono text-xs font-semibold">
+                                FLAGSHIP FINAL-YEAR PROJECT
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                                AI-Based Farmer Query Support & Advisory System
+                            </h3>
+                            <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                                An intelligent agricultural support platform built to empower farmers with accessible,
+                                localized AI guidance, automated farm record tracking, and real-time market
+                                intelligence.
+                            </p>
+
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span
+                                    class="px-3 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-emerald-300">Python</span>
+                                <span
+                                    class="px-3 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-cyan-300">AI
+                                    / ML</span>
+                                <span
+                                    class="px-3 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">Image
+                                    Analysis</span>
+                                <span
+                                    class="px-3 py-1 rounded-md bg-slate-800/90 border border-slate-700 text-xs font-mono text-slate-200">Multilingual
+                                    NLP</span>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-obsidian/60 border border-slate-800/90 rounded-2xl p-5 space-y-3">
+                            <p class="font-mono text-xs uppercase tracking-wider text-slate-400">Key Capabilities</p>
+                            <ul class="space-y-2.5 text-sm text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-emerald-400 font-bold">→</span>
+                                    <span><strong class="text-white">Multilingual AI Assistant:</strong> Supports
+                                        queries in English, Hindi, and Marathi.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-emerald-400 font-bold">→</span>
+                                    <span><strong class="text-white">Leaf Disease Detection:</strong> Identifies crop
+                                        diseases & plant species from leaf images.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-emerald-400 font-bold">→</span>
+                                    <span><strong class="text-white">7/12 & Crop Schedules:</strong> Automated
+                                        stage-wise farm schedules and timely reminders.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-emerald-400 font-bold">→</span>
+                                    <span><strong class="text-white">Live Insights & Schemes:</strong> Weather
+                                        forecasts, mandi rates, PM-KISAN, PMFBY, KCC, plus an Admin Panel.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Projects Grid -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Report Management System -->
+                    <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between reveal"
+                        data-category="web">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span
+                                    class="font-mono text-xs px-2.5 py-1 rounded-md bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">Web
+                                    Application</span>
+                                <a href="https://agce-reports.rf.gd" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">
+                                    Live Demo
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                    </svg>
+                                </a>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Report Management System</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                A live web-based institutional reporting portal engineered for structured report
+                                submission, storage, and retrieval using relational database architecture.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-800/80">
+                            <span
+                                class="px-2.5 py-1 rounded bg-slate-800/80 text-xs font-mono text-slate-300">PHP</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-slate-800/80 text-xs font-mono text-slate-300">MySQL</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-slate-800/80 text-xs font-mono text-emerald-300">agce-reports.rf.gd</span>
+                        </div>
+                    </article>
+
+                    <!-- Student Management System -->
+                    <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between reveal"
+                        data-category="web">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span
+                                    class="font-mono text-xs px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">Python
+                                    Full-Stack</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Student Management System</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Full-stack academic administration web app built with Python and Flask to manage student
+                                records, structured CRUD operations, and lightweight SQLite persistence.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-800/80">
+                            <span
+                                class="px-2.5 py-1 rounded bg-slate-800/80 text-xs font-mono text-slate-300">Python</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-slate-800/80 text-xs font-mono text-slate-300">Flask</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-slate-800/80 text-xs font-mono text-slate-300">SQLite</span>
+                        </div>
+                    </article>
+
+                    <!-- FitForge -->
+                    <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between reveal"
+                        data-category="android">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span
+                                    class="font-mono text-xs px-2.5 py-1 rounded-md bg-purple-500/15 text-purple-300 border border-purple-500/25">Android
+                                    App</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">FitForge — Fitness & Workout App</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Native Android fitness companion built in Kotlin with real-time cloud synchronization
+                                via Firebase to help users track workouts and stay consistent.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-800/80">
+                            <span
+                                class="px-2.5 py-1 rounded bg-slate-800/80 text-xs font-mono text-slate-300">Kotlin</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-slate-800/80 text-xs font-mono text-slate-300">Firebase</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-800/80 text-xs font-mono text-slate-300">Android
+                                Studio</span>
+                        </div>
+                    </article>
+
+                    <!-- Smart Patient Registration System -->
+                    <article class="project-card glass-card rounded-2xl p-6 flex flex-col justify-between reveal"
+                        data-category="android">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span
+                                    class="font-mono text-xs px-2.5 py-1 rounded-md bg-purple-500/15 text-purple-300 border border-purple-500/25">Android
+                                    App</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">Smart Patient Registration System</h3>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Mobile healthcare registration solution designed to streamline patient onboarding and
+                                securely store patient records using Kotlin and Firebase.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-slate-800/80">
+                            <span
+                                class="px-2.5 py-1 rounded bg-slate-800/80 text-xs font-mono text-slate-300">Kotlin</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-slate-800/80 text-xs font-mono text-slate-300">Firebase</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-slate-800/80 text-xs font-mono text-slate-300">Android</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Education Section -->
+        <section id="experience" class="py-20 px-5 sm:px-8 border-t border-slate-800/60">
+            <div class="max-w-6xl mx-auto">
+                <div class="mb-12 reveal">
+                    <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2">03 / Journey</p>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Experience & Education
+                    </h2>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-10">
+                    <!-- Internships -->
+                    <div class="space-y-6 reveal">
+                        <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2.5">
+                            <span
+                                class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-sm font-mono">01</span>
+                            Industry Internships
+                        </h3>
+
+                        <div class="relative pl-6 border-l border-slate-800 space-y-6">
+                            <!-- Internship 1 -->
+                            <div class="relative glass-card rounded-2xl p-6">
+                                <span
+                                    class="absolute -left-[31px] top-7 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-4 ring-obsidian"></span>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <h4 class="text-lg font-bold text-white">Software & Data Intern</h4>
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">Pursuing</span>
+                                </div>
+                                <p class="text-sm font-medium text-cyan-300 mb-3">Knowletive Services, Pune, India</p>
+                                <p class="text-sm text-slate-400 leading-relaxed">
+                                    Currently gaining hands-on experience focused on Data Analytics (Advanced Excel,
+                                    Power BI & Python) and Data Science, alongside full-stack web workflows (Frontend &
+                                    Backend) and foundational exposure to Java.
+                                </p>
+                            </div>
+
+                            <!-- Internship 2 -->
+                            <div class="relative glass-card rounded-2xl p-6">
+                                <span
+                                    class="absolute -left-[31px] top-7 w-3.5 h-3.5 rounded-full bg-cyan-400 ring-4 ring-obsidian"></span>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <h4 class="text-lg font-bold text-white">Web Development Intern</h4>
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs font-semibold">Completed</span>
+                                </div>
+                                <p class="text-sm font-medium text-cyan-300 mb-3">Squirrels Infotech, Satara, India</p>
+                                <ul class="text-sm text-slate-400 space-y-1.5 list-disc list-inside">
+                                    <li>Collaborated on real-world web development projects using frontend web
+                                        technologies.</li>
+                                    <li>Developed functional web modules with a strong focus on clean implementation and
+                                        responsive UI design.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="space-y-6 reveal">
+                        <h3 class="text-lg font-bold text-slate-200 flex items-center gap-2.5">
+                            <span
+                                class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-sm font-mono">02</span>
+                            Academic Background
+                        </h3>
+
+                        <div class="relative pl-6 border-l border-slate-800 space-y-6">
+                            <div class="relative glass-card rounded-2xl p-6">
+                                <span
+                                    class="absolute -left-[31px] top-7 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-4 ring-obsidian"></span>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                    <h4 class="text-lg font-bold text-white">B.Tech in Computer Science & Engineering
+                                    </h4>
+                                    <span class="font-mono text-xs text-emerald-300">2023 – 2027</span>
+                                </div>
+                                <p class="text-sm text-slate-300">Arvind Gavali College of Engineering</p>
+                                <p class="text-xs text-slate-400 mt-2">Final-Year Undergraduate — Specializing in
+                                    Full-Stack Web, Android, and AI Systems.</p>
+                            </div>
+
+                            <div class="relative glass-card rounded-2xl p-5">
+                                <span
+                                    class="absolute -left-[31px] top-6 w-3 h-3 rounded-full bg-slate-500 ring-4 ring-obsidian"></span>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                    <h4 class="text-base font-bold text-white">Higher Secondary Certificate (HSC)</h4>
+                                    <span class="font-mono text-xs text-slate-400">2023 • 68.50%</span>
+                                </div>
+                                <p class="text-sm text-slate-400">Shree Venna Vidyamandir Junior College, Medha</p>
+                            </div>
+
+                            <div class="relative glass-card rounded-2xl p-5">
+                                <span
+                                    class="absolute -left-[31px] top-6 w-3 h-3 rounded-full bg-slate-500 ring-4 ring-obsidian"></span>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                    <h4 class="text-base font-bold text-white">Secondary School Certificate (SSC)</h4>
+                                    <span class="font-mono text-xs text-slate-400">2021 • 82.40%</span>
+                                </div>
+                                <p class="text-sm text-slate-400">Shree Venna Vidyamandir, Medha</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 px-5 sm:px-8 border-t border-slate-800/60">
+            <div class="max-w-6xl mx-auto reveal">
+                <div class="mb-12">
+                    <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2">04 / Tech Stack</p>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Technical Skills</h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Languages -->
+                    <div class="glass-card rounded-2xl p-6 space-y-4">
+                        <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3">Languages</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-mono font-medium">Python</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">Kotlin</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">JavaScript</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">PHP</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">SQL</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">HTML5</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">CSS3</span>
+                        </div>
+                    </div>
+
+                    <!-- Frameworks & Databases -->
+                    <div class="glass-card rounded-2xl p-6 space-y-4">
+                        <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3">Frameworks & DBs</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-mono font-medium">Flask</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">MySQL</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">SQLite</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">Firebase</span>
+                        </div>
+                    </div>
+
+                    <!-- Domains -->
+                    <div class="glass-card rounded-2xl p-6 space-y-4">
+                        <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3">Domains</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">Web
+                                Development</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">Android
+                                Dev</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">Data
+                                Science & ML</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">Data
+                                Analytics</span>
+                        </div>
+                    </div>
+
+                    <!-- Developer Tools -->
+                    <div class="glass-card rounded-2xl p-6 space-y-4">
+                        <h3 class="text-base font-bold text-white border-b border-slate-800 pb-3">Tools & Analytics</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-mono font-medium">Advanced
+                                Excel</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-mono font-medium">Power
+                                BI</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">VS
+                                Code</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">Android
+                                Studio</span>
+                            <span
+                                class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700/70 text-slate-200 text-xs font-mono">Git
+                                & GitHub</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements & Certifications -->
+        <section id="achievements" class="py-20 px-5 sm:px-8 border-t border-slate-800/60">
+            <div class="max-w-6xl mx-auto reveal">
+                <div class="mb-12">
+                    <p class="font-mono text-xs uppercase tracking-widest text-emerald-400 mb-2">05 / Recognition</p>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Achievements &
+                        Certifications</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="glass-card rounded-2xl p-6 space-y-2">
+                        <span
+                            class="inline-block font-mono text-xs text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 rounded-md">Hackathon</span>
+                        <h3 class="text-lg font-bold text-white pt-1">Smart India Hackathon (SIH) Participant</h3>
+                        <p class="text-sm text-slate-400">Competed in the college-level SIH internal round,
+                            collaborating on technical problem-solving and prototype development.</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 space-y-2">
+                        <span
+                            class="inline-block font-mono text-xs text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 px-2.5 py-1 rounded-md">National
+                            Event</span>
+                        <h3 class="text-lg font-bold text-white pt-1">ISRO Hackathon Participant</h3>
+                        <p class="text-sm text-slate-400">Collaborated on innovative technical problem-solving during
+                            the ISRO Hackathon.</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 space-y-2">
+                        <span
+                            class="inline-block font-mono text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-md">Certification</span>
+                        <h3 class="text-lg font-bold text-white pt-1">Data Science Certification</h3>
+                        <p class="text-sm text-slate-400">Awarded by Knowletive Services, Pune for applied Python, Data
+                            Analysis & ML.</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 space-y-2">
+                        <span
+                            class="inline-block font-mono text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-md">Certification</span>
+                        <h3 class="text-lg font-bold text-white pt-1">Web Development Internship</h3>
+                        <p class="text-sm text-slate-400">Certified by Squirrels Infotech, Satara for frontend
+                            development and web module delivery.</p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 space-y-2 md:col-span-2 lg:col-span-2">
+                        <span
+                            class="inline-block font-mono text-xs text-purple-300 bg-purple-500/10 border border-purple-500/25 px-2.5 py-1 rounded-md">Extracurricular</span>
+                        <h3 class="text-lg font-bold text-white pt-1">Technical Competitions & Sports</h3>
+                        <p class="text-sm text-slate-400">Winner in college-level technical quizzes, debates, and
+                            academic competitions. Active cricket player demonstrating teamwork, discipline, and
+                            sportsmanship.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-5 sm:px-8 border-t border-slate-800/60">
+            <div class="max-w-5xl mx-auto reveal">
+                <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+                    <div
+                        class="absolute -bottom-24 -right-24 w-72 h-72 bg-cyan-500/10 blur-3xl rounded-full pointer-events-none">
+                    </div>
+
+                    <div class="relative grid md:grid-cols-12 gap-10 items-center">
+                        <div class="md:col-span-7 space-y-5">
+                            <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">06 / Contact</p>
+                            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                                Let’s build something meaningful together.
+                            </h2>
+                            <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                                I’m actively looking for software engineering, Python full-stack, data analytics, and
+                                Android development opportunities. Feel free to reach out directly by email, 
+                                GitHub, or LinkedIn.
+                            </p>
+
+                            <div class="flex flex-wrap gap-3 pt-2">
+                                <a href="mailto:pranayjawal10@gmail.com"
+                                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 text-obsidian font-bold text-sm hover:bg-emerald-400 transition">
+                                    Send Email
+                                </a>
+                                <button id="copyEmailBtn"
+                                    class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 font-semibold text-sm hover:border-emerald-400/50 transition">
+                                    Copy Email Address
+                                </button>
+                            </div>
+                        </div>
+
+                        <div
+                            class="md:col-span-5 space-y-4 bg-obsidian/60 border border-slate-800/90 rounded-2xl p-6 text-sm">
+                            <div>
+                                <p class="font-mono text-xs text-slate-500 uppercase">Email</p>
+                                <a href="mailto:pranayjawal10@gmail.com"
+                                    class="text-slate-200 hover:text-emerald-400 font-medium break-all">pranayjawal10@gmail.com</a>
+                            </div>
+                        
+                            <div>
+                                <p class="font-mono text-xs text-slate-500 uppercase">Location</p>
+                                <p class="text-slate-200 font-medium">Satara, Maharashtra, India</p>
+                            </div>
+                            <div>
+                                <p class="font-mono text-xs text-slate-500 uppercase">GitHub</p>
+                                <a href="https://github.com/Pranaycodes-eng" target="_blank" rel="noopener noreferrer"
+                                    class="text-emerald-400 hover:text-emerald-300 font-medium">github.com/Pranaycodes-eng</a>
+                            </div>
+                            <div>
+                                <p class="font-mono text-xs text-slate-500 uppercase">LinkedIn</p>
+                                <a href="https://www.linkedin.com/in/pranay-jawal-65b22829" target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="text-emerald-400 hover:text-emerald-300 font-medium">linkedin.com/in/pranay-jawal-65b22829</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/60 py-8 px-5 sm:px-8 text-center text-xs sm:text-sm text-slate-500">
+        <p>© <span id="year"></span> Pranay Laxman Jawal. Built with clean code & precision.</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast"
+        class="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-emerald-500 text-obsidian font-bold text-sm shadow-xl shadow-emerald-500/20">
+        Email copied to clipboard!
+    </div>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Dynamic year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar scroll glass effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 24) {
+                navbar.classList.add('bg-obsidian/85', 'backdrop-blur-xl', 'border-slate-800/80');
+                navbar.classList.remove('border-transparent');
+            } else {
+                navbar.classList.remove('bg-obsidian/85', 'backdrop-blur-xl', 'border-slate-800/80');
+                navbar.classList.add('border-transparent');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Project Category Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    const categories = card.getAttribute('data-category').split(' ');
+                    if (filter === 'all' || categories.includes(filter)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Copy Email Button with Toast
+        const copyBtn = document.getElementById('copyEmailBtn');
+        const toast = document.getElementById('toast');
+        copyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText('pranayjawal10@gmail.com');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2500);
+            } catch (e) {
+                window.location.href = 'mailto:pranayjawal10@gmail.com';
+            }
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
